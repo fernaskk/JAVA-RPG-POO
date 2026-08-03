@@ -1,8 +1,8 @@
-public class rpgPoo {
+public class RpgPoo {
     public static void main(String[] args) {
 
-        Pessoa monstro = new Pessoa();
-        Pessoa mago = new Pessoa();
+        Monstro monstro = new Monstro();
+        Mago mago = new Mago();
         Heroi heroi = new Heroi();
 
         heroi.setNome("Heroi");

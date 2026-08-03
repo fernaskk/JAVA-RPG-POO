@@ -1,9 +1,13 @@
 public class Pessoa {
-    String nome;
+    private String nome;
     private int vida;
     private int mana;
+    private int vidaMaxima;
 
     public void setvida(int vida) {
+        if (vida <= 0 && vida >= 100) {
+            vida = 100;
+        }
         this.vida = vida;
     }
 
@@ -15,10 +19,22 @@ public class Pessoa {
         }
     }
 
+    public String getNome() {
+        return nome;
+    }
+
     public void setMana(int mana) {
         if (mana >= 0 && mana <= 100) {
             this.mana = mana;
         }
+    }
+
+    public void setVidaMaxima(int vidaMaxima) {
+        if (vida <= 0 && vida >= 100) {
+            vida = vida;
+
+        }
+        this.vidaMaxima = vidaMaxima;
     }
 
     public int getVida() {

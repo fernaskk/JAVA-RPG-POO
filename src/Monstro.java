@@ -1,13 +1,15 @@
 public class Monstro extends Pessoa {
 
-    public void soproFogo(Pessoa inimigo) {
-        if (getMana() >= 100) {
+    public void soproDeFogo(Pessoa inimigo){
+
+        if(getMana() >= 100){
             gastarMana(100);
-            atacar(100, inimigo);
+            atacar(150, inimigo);
+            System.out.println(getNome() + " usou sopro de fogo em " + inimigo.getNome());
         } else {
             System.out.println("Mana insuficiente!");
         }
-        System.out.println(nome + " acertou sopro de fogo em " + inimigo.nome);
+
     }
 
     public static void main(String[] args) {
