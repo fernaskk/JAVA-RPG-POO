@@ -1,8 +1,8 @@
 public class Heroi extends Pessoa {
 
     public void giroComEspada(Pessoa inimigo) {
-        final int CUSTOMANA = 100;
-        final int DANO = 150;
+        final int CUSTOMANA = 67;
+        final int DANO = 50;
 
         if (getMana() >= 100) {
             gastarMana(CUSTOMANA);

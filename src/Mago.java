@@ -1,8 +1,8 @@
 public class Mago extends Pessoa {
 
     public void bolaDeFogo(Pessoa inimigo) {
-        final int CUSTOMANA = 100;
-        final int DANO = 150;
+        final int CUSTOMANA = 50;
+        final int DANO = 50;
 
         if (getMana() >= 100) {
             gastarMana(CUSTOMANA);
