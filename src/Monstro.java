@@ -2,7 +2,7 @@ public class Monstro extends Pessoa {
 
     public void soproDeFogo(Pessoa inimigo) {
         final int CUSTOMANA = 100;
-        final int DANO = 150;
+        final int DANO = 75;
 
         if (getMana() >= 100) {
             gastarMana(CUSTOMANA);
