@@ -1,6 +1,6 @@
 public class Monstro extends Pessoa {
 
-    public void soproDeFogo(Pessoa inimigo) {
+    public void mordida(Pessoa inimigo) {
         final int CUSTOMANA = 100;
         final int DANO = 75;
 
