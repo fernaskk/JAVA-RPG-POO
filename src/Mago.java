@@ -1,5 +1,11 @@
 public class Mago extends Pessoa {
 
+    @Override
+    public void atacar(int dano, Pessoa inimigo) {
+        System.out.println("Mago lançou feitiço em " + inimigo.getNome() + " causando " + dano + " de dano");
+        inimigo.receberDano(dano);
+    }
+
     public void bolaDeFogo(Pessoa inimigo) {
         final int CUSTOMANA = 50;
         final int DANO = 50;

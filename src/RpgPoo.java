@@ -16,7 +16,5 @@ public class RpgPoo {
         monstro.setNome("Dragão");
         monstro.setvida(250);
         monstro.setMana(250);
-
-        heroi.giroComEspada(mago);
     }
 }
