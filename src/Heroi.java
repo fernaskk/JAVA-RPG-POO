@@ -3,8 +3,9 @@ public class Heroi extends Pessoa {
 
     @Override
     public void atacar(int dano, Pessoa inimigo) {
-        System.out.println("heroi atacou " + inimigo.getNome() + " com espada causando " + dano + " de dano");
-        inimigo.receberDano(dano);
+        System.out.println("heroi atacou " + inimigo.getNome() + " com espada causando " + dano + " de dano.");
+        System.out.println("Vida do inimigo:" + inimigo.getVida());
+
     }
 
     public void giroComEspada(Pessoa inimigo) {

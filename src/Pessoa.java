@@ -74,7 +74,6 @@ public abstract class Pessoa {
 
     public void atacar(int dano, Pessoa inimigo) {
         System.out.println(nome + " atacou " + inimigo.nome + " causando " + dano + " de dano");
-        inimigo.receberDano(dano);
     }
 
     public void receberDano(int dano) {

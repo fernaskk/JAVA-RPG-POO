@@ -2,8 +2,7 @@ public class Monstro extends Pessoa {
 
     @Override
     public void atacar(int dano, Pessoa inimigo) {
-        System.out.println("Dragão acertou " + inimigo.getNome() + " com garras causando " + dano + " de dano");
-        inimigo.receberDano(dano);
+        System.out.println("Dragão acertou " + inimigo.getNome() + " com garras causando " + dano + " de dano.");
     }
 
     public void mordida(Pessoa inimigo) {
