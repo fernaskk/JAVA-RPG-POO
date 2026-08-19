@@ -1,20 +1,33 @@
 public class RpgPoo {
     public static void main(String[] args) {
 
-        Monstro monstro = new Monstro();
-        Mago mago = new Mago();
-        Heroi heroi = new Heroi();
+        Pessoa p1 = new Heroi();
+        Pessoa p2 = new Mago();
+        Pessoa p3 = new Monstro();
 
-        heroi.setNome("Heroi");
-        heroi.setvida(100);
-        heroi.setMana(100);
+        p1.setNome("Heroi");
+        p1.setVidaMaxima(100);
+        p1.setvida(100);
+        p1.setManaMaxima(100);
+        p1.setMana(100);
 
-        mago.setNome("Mago");
-        mago.setvida(150);
-        mago.setMana(200);
+        p2.setNome("Mago");
+        p2.setVidaMaxima(150);
+        p2.setvida(150);
+        p2.setManaMaxima(200);
+        p2.setMana(200);
 
-        monstro.setNome("Dragão");
-        monstro.setvida(250);
-        monstro.setMana(250);
+        p3.setNome("Dragão");
+        p3.setVidaMaxima(250);
+        p3.setvida(250);
+        p3.setManaMaxima(250);
+        p3.setMana(250);
+
+        p2.gastarMana(50);
+        p2.mostrarMana();
+
+        p2.recuperarMana(100);
+        p2.mostrarMana();
+
     }
 }

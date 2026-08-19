@@ -3,12 +3,35 @@ public abstract class Pessoa {
     private int vida;
     private int mana;
     private int vidaMaxima;
+    private int manaMaxima;
 
     public void setvida(int vida) {
-        if (vida <= 0 && vida >= 100) {
-            vida = 100;
+        if (vida < 0) {
+            vida = 0;
+        }
+        if (vida > vidaMaxima) {
+            vida = vidaMaxima;
         }
         this.vida = vida;
+    }
+
+    public void setVidaMaxima(int vidaMaxima) {
+        if (vidaMaxima > 0) {
+            this.vidaMaxima = vidaMaxima;
+        }
+    }
+
+    public void setManaMaxima(int manaMaxima) {
+        if (manaMaxima > 0) {
+            this.manaMaxima = manaMaxima;
+            if (mana > manaMaxima) {
+                mana = manaMaxima;
+            }
+        }
+    }
+
+    public String getNome() {
+        return nome;
     }
 
     public void setNome(String nome) {
@@ -19,30 +42,26 @@ public abstract class Pessoa {
         }
     }
 
-    public String getNome() {
-        return nome;
-    }
-
-    public void setMana(int mana) {
-        if (mana >= 0 && mana <= 100) {
-            this.mana = mana;
-        }
-    }
-
-    public void setVidaMaxima(int vidaMaxima) {
-        if (vida <= 0 && vida >= 100) {
-            vida = vida;
-
-        }
-        this.vidaMaxima = vidaMaxima;
-    }
-
     public int getVida() {
         return vida;
     }
 
     public int getMana() {
         return mana;
+    }
+
+    public int getManaMaxima() {
+        return manaMaxima;
+    }
+
+    public void setMana(int mana) {
+        if (mana < 0) {
+            mana = 0;
+        }
+        if (mana > manaMaxima) {
+            mana = manaMaxima;
+        }
+        this.mana = mana;
     }
 
     public void gastarMana(int gastarMana) {
@@ -58,9 +77,9 @@ public abstract class Pessoa {
     public void recuperarMana(int recuperarMana) {
         mana = mana + recuperarMana;
         System.out.println(nome + " recuperou " + recuperarMana + " de mana.");
-        if (mana >= 100) {
-            mana = 100;
-            System.out.println("Mana: " + mana);
+        if (mana >= manaMaxima) {
+            mana = manaMaxima;
+            System.out.println("Mana: " + getMana());
         }
     }
 
@@ -73,7 +92,10 @@ public abstract class Pessoa {
     }
 
     public void atacar(int dano, Pessoa inimigo) {
-        System.out.println(nome + " atacou " + inimigo.nome + " causando " + dano + " de dano");
+        if (vida > 0) {
+            System.out.println(nome + " atacou " + inimigo.nome + " causando " + dano + " de dano");
+            inimigo.receberDano(dano);
+        } else System.out.println("Personagem morto");
     }
 
     public void receberDano(int dano) {
@@ -88,12 +110,8 @@ public abstract class Pessoa {
     public void curar(int cura) {
         System.out.println(nome + " curou " + cura + " de vida.");
         vida = vida + cura;
-        if (vida >= 100) {
-            vida = 100;
+        if (vida >= vidaMaxima) {
+            vida = vidaMaxima;
         }
-    }
-
-    public static void main(String[] args) {
-
     }
 }
